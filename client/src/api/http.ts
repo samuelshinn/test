@@ -1,0 +1,11 @@
+import axios from 'axios';
+
+export const http = axios.create({
+  baseURL: import.meta.env.VITE_API_BASE_URL
+});
+
+export const withAuthHeader = (token: string) => ({
+  headers: {
+    Authorization: `Bearer ${token}`
+  }
+});
